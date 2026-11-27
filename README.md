@@ -42,7 +42,7 @@ The site makes no external requests: no CDN fonts, scripts or images, system fon
 
 ## Placeholders — replace before launch
 
-- **Screenshots.** `dist/assets/shot-1.jpg`, `shot-2.jpg` and `shot-3.jpg` are placeholders made from development captures (`docs/screenshots/auto-1…3.png` in the game repository, Chinese UI). Replace them with the final store screenshots under the same three names: portrait phone screens, about 660 px wide (660 × 1435 fits without changes; for another size update the `width`/`height` in `build.py`). The home page uses exactly these three files and `check.py` enforces it.
+- **Screenshots.** `dist/assets/shot-1.jpg`, `shot-2.jpg` and `shot-3.jpg` are the first three App Store screenshots (English UI, captured from the simulator on 2026-11-27), scaled to 660 px wide. Replace them under the same names when the store screenshots change.
 - **Store link.** `STORE_URL = None`. See "At release".
 - **Deployment.** Nothing is online yet. See "Deployment".
 
@@ -51,7 +51,6 @@ The site makes no external requests: no CDN fonts, scripts or images, system fon
 1. Set `STORE_URL` in `content.py` to the App Store page without a storefront, e.g. `https://apps.apple.com/app/id` followed by the app's numeric ID, so each visitor lands in their own storefront. The two "coming soon" badges on the home page become download links automatically, and `check.py` then requires them.
 2. Revise the wording that still says "coming soon", in all 11 languages: `description`, `closing_title`, `closing_body`, `a8` (and `q8`), and the `coming` key if it is still used.
 3. Re-read the privacy policy against the shipped build and update its effective date (`updated`) if anything changed. Change it in all 11 languages at once.
-4. Replace the placeholder screenshots.
 
 ## Deployment
 
@@ -59,7 +58,7 @@ Intended setup, the same as the studio's other game sites: a public GitHub repos
 
 The game's own repository is separate. Website updates and fresh screenshots are reviewed and copied here explicitly; do not connect website publishing to the game's branches.
 
-GitHub Pages custom domain: `lumipom.com` (`dist/CNAME`). DNS records it needs at the domain's DNS provider:
+GitHub Pages custom domain: `lumipom.com` (`dist/CNAME`). DNS records it needs at Squarespace (the registrar; DNS stays there, as for playkintsugi.com):
 
 - apex `A` records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
 - `www` `CNAME`: `sunimori.github.io`
@@ -74,6 +73,6 @@ The policy describes the game as planned for release: no account, progress on th
 
 ## Assets and rights
 
-The app icon and the pet, egg, boss and tile illustrations are Sunimori product assets, copied and downscaled from the game project. The three phone screenshots are development placeholders (see above).
+The app icon and the pet, egg, boss and tile illustrations are Sunimori product assets, copied and downscaled from the game project. The three phone screenshots are captures of the game itself.
 
 Copyright © 2026 Sunimori. All rights reserved to the brand, game art and website content. Public source visibility does not grant permission to reuse product assets.
