@@ -2,7 +2,7 @@
 
 The public marketing website for Sunimori's iOS game **Lumipom** (团团连 / 團團連 in Chinese), a cozy link-match puzzle with a living pet on the board. Planned production domain: https://lumipom.com/.
 
-Status: the game is **not released yet**. The site says "Coming soon to the App Store" and carries no store link (`STORE_URL = None` in `content.py`). This repository is local only so far: no GitHub repository, no remote, no DNS and no deployment have been set up.
+Status: the game is **not released yet**. The site says "Coming soon to the App Store" and carries no store link (`STORE_URL = None` in `content.py`). Published from `sunimori/lumipom-site` through GitHub Pages.
 
 ## Pages
 
