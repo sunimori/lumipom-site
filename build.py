@@ -123,7 +123,7 @@ def page(route, body, title='title', kind='inner'):
 <meta property="og:image" content="{ORIGIN}/assets/icon.png?v=20261202">
 <link rel="icon" href="/assets/favicon.png?v=20261202" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon.png?v=20261202">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=20261203">
 <script src="/locales.js" defer></script>
 <script src="/app.js" defer></script>
 </head>
@@ -170,13 +170,13 @@ hero = f'''<section class="hero">
 {img('tile-0.webp', 192, 192, cls='hero-tile tile-a', lazy=False)}
 {img('tile-0.webp', 192, 192, cls='hero-tile tile-b', lazy=False)}
 {img('pet-bobo.webp', 384, 384, cls='hero-pet', lazy=False)}
-{img('egg.webp', 320, 320, cls='hero-egg', lazy=False)}
+{img('egg.webp?v=20261203', 320, 320, cls='hero-egg', lazy=False)}
 {img('pet-xingpao.webp', 320, 320, cls='hero-friend', lazy=False)}
 </div>
 </div>
 </section>'''
 
-steps = [('step1', 'tile-1.webp', 192), ('step2', 'egg.webp', 320), ('step3', 'pet-bobo-evolved.webp', 320)]
+steps = [('step1', 'tile-1.webp', 192), ('step2', 'egg.webp?v=20261203', 320), ('step3', 'pet-bobo-evolved.webp', 320)]
 step_items = ''.join(f'''<li class="step">
 <span class="step-art">{img(src, size, size)}</span>
 <span class="step-num" aria-hidden="true">{i}</span>
