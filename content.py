@@ -26,10 +26,10 @@ LANGUAGES = [
     ('ru', 'Русский'),
 ]
 
-# The game is not released yet. Set this to the App Store page (no storefront
-# in the URL, e.g. 'https://apps.apple.com/app/id0000000000') to turn the
-# "coming soon" badges into download links. See README.md, "At release".
-STORE_URL = None
+# The App Store page, without a storefront so each visitor lands in their own.
+# Released 30 November 2026. With this set, the home page badges are download
+# links; set it back to None to show the "coming soon" pill again.
+STORE_URL = 'https://apps.apple.com/app/id6839911751'
 
 # app-ads.txt: the publisher line exactly as the AdMob console gives it.
 # Same AdMob account as the studio's other games.
@@ -42,7 +42,7 @@ APPLE_PRIVACY = 'https://www.apple.com/legal/privacy/'
 EN = {
     'name': 'Lumipom',
     'title': 'Lumipom — A cozy link-match puzzle with a living pet',
-    'description': 'Lumipom is a cozy link-match puzzle for iPhone with a living pet on the board. Link tiles, hatch pets and watch them evolve. Coming soon to the App Store.',
+    'description': 'Lumipom is a cozy link-match puzzle for iPhone with a living pet on the board. Link tiles, hatch pets and watch them evolve. Now on the App Store.',
     'skip': 'Skip to content',
     'language': 'Language',
     'nav_game': 'The game',
@@ -85,8 +85,8 @@ EN = {
     'shot_alt': 'Lumipom screenshot',
     'free_title': 'Free to play',
     'free_body': 'Lumipom is free to play, with optional in-app purchases (coin packs, cosmetic packs and an Ad-Free Pass) and optional rewarded ads that you choose to watch.',
-    'closing_title': 'The egg is almost warm',
-    'closing_body': 'Lumipom is coming soon to the App Store for iPhone.',
+    'closing_title': 'The egg is ready to hatch',
+    'closing_body': 'Lumipom is out now on the App Store for iPhone.',
     'studio': 'A game by Sunimori',
     'icon_alt': 'Lumipom app icon',
     'footer_note': 'A cozy link-match puzzle with a living pet on the board.',
@@ -109,8 +109,8 @@ EN = {
     'a6': 'Your progress is saved on your device, with no account needed. If you use iCloud, a small save record (progress, coins and owned items) syncs between your own devices.',
     'q7': 'How do I change the language?',
     'a7': 'Open the rules and settings sheet in the game and pick a language. Lumipom is available in 11 languages:',
-    'q8': 'When is Lumipom out, and what does it cost?',
-    'a8': 'Lumipom is coming soon to the App Store for iPhone. It is free to play, with optional in-app purchases (coin packs, cosmetic packs and an Ad-Free Pass) and optional rewarded ads that you choose to watch.',
+    'q8': 'Where can I get Lumipom, and what does it cost?',
+    'a8': 'Lumipom is available now on the App Store for iPhone. It is free to play, with optional in-app purchases (coin packs, cosmetic packs and an Ad-Free Pass) and optional rewarded ads that you choose to watch.',
     'contact_title': 'Still stuck?',
     'contact_body': 'Write to us and tell us what happened. Your device model and iOS version help us help you faster.',
 
@@ -143,7 +143,7 @@ EN = {
 ZH_HANS = {
     'name': '团团连',
     'title': '团团连 Lumipom — 棋盘上有只活宠物的治愈连连看',
-    'description': '团团连（Lumipom）是一款 iPhone 上的治愈系连连看，棋盘上住着一只会动的宠物。连图块、孵宠物，看它一路进化。即将登陆 App Store。',
+    'description': '团团连（Lumipom）是一款 iPhone 上的治愈系连连看，棋盘上住着一只会动的宠物。连图块、孵宠物，看它一路进化。现已登陆 App Store。',
     'skip': '跳至正文',
     'language': '语言',
     'nav_game': '游戏介绍',
@@ -186,8 +186,8 @@ ZH_HANS = {
     'shot_alt': '团团连游戏截图',
     'free_title': '免费游玩',
     'free_body': '团团连可免费游玩，提供可选的 App 内购买（金币包、装扮包和免广告通行证），以及由你自己决定是否观看的激励广告。',
-    'closing_title': '蛋就快暖好了',
-    'closing_body': '团团连即将登陆 App Store，适用于 iPhone。',
+    'closing_title': '蛋已经暖好了',
+    'closing_body': '团团连现已登陆 App Store，适用于 iPhone。',
     'studio': 'Sunimori 出品',
     'icon_alt': '团团连 App 图标',
     'footer_note': '棋盘上有只活宠物的治愈系连连看。',
@@ -210,8 +210,8 @@ ZH_HANS = {
     'a6': '进度保存在你的设备上，不需要账号。如果你使用 iCloud，一小份存档记录（进度、金币和已拥有的物品）会在你自己的设备之间同步。',
     'q7': '怎么切换语言？',
     'a7': '在游戏里打开“规则与设置”面板，选择语言即可。团团连支持 11 种语言：',
-    'q8': '团团连什么时候上线？要花钱吗？',
-    'a8': '团团连即将登陆 App Store，适用于 iPhone。游戏可免费游玩，提供可选的 App 内购买（金币包、装扮包和免广告通行证），以及由你自己决定是否观看的激励广告。',
+    'q8': '在哪里下载团团连？要花钱吗？',
+    'a8': '团团连现已登陆 App Store，适用于 iPhone。游戏可免费游玩，提供可选的 App 内购买（金币包、装扮包和免广告通行证），以及由你自己决定是否观看的激励广告。',
     'contact_title': '还没解决？',
     'contact_body': '写信告诉我们遇到了什么情况。附上设备型号和 iOS 版本，我们能更快帮到你。',
 

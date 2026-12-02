@@ -1,8 +1,8 @@
 # Lumipom — official website
 
-The public marketing website for Sunimori's iOS game **Lumipom** (团团连 / 團團連 in Chinese), a cozy link-match puzzle with a living pet on the board. Planned production domain: https://lumipom.com/.
+The public marketing website for Sunimori's iOS game **Lumipom** (团团连 / 團團連 in Chinese), a cozy link-match puzzle with a living pet on the board. Domain: https://lumipom.com/.
 
-Status: the game is **not released yet**. The site says "Coming soon to the App Store" and carries no store link (`STORE_URL = None` in `content.py`). Published from `sunimori/lumipom-site` through GitHub Pages.
+Status: the game is **on the App Store** since 30 November 2026 (https://apps.apple.com/app/id6839911751). Both home-page badges link there (`STORE_URL` in `content.py`). Published from `sunimori/lumipom-site` through GitHub Pages.
 
 ## Pages
 
@@ -40,13 +40,12 @@ Then open http://127.0.0.1:18923/ (add `?lang=ja` and so on to force a language)
 
 The site makes no external requests: no CDN fonts, scripts or images, system font stacks only, and a `Content-Security-Policy` that allows same-origin files only. That is why there are no inline scripts or `style` attributes.
 
-## Placeholders — replace before launch
+## Keep up to date
 
 - **Screenshots.** `dist/assets/shot-1.jpg`, `shot-2.jpg` and `shot-3.jpg` are the first three App Store screenshots (English UI, captured from the simulator on 2026-11-27), scaled to 660 px wide. Replace them under the same names when the store screenshots change.
-- **Store link.** `STORE_URL = None`. See "At release".
-- **Deployment.** Nothing is online yet. See "Deployment".
+- **Store link.** `STORE_URL` is set. Setting it back to `None` restores the "coming soon" pill; the `coming` key is kept in every language for that.
 
-## At release
+## At release (done 2 December 2026)
 
 1. Set `STORE_URL` in `content.py` to the App Store page without a storefront, e.g. `https://apps.apple.com/app/id` followed by the app's numeric ID, so each visitor lands in their own storefront. The two "coming soon" badges on the home page become download links automatically, and `check.py` then requires them.
 2. Revise the wording that still says "coming soon", in all 11 languages: `description`, `closing_title`, `closing_body`, `a8` (and `q8`), and the `coming` key if it is still used.
