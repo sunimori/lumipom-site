@@ -67,7 +67,7 @@ def store_badge(cls=''):
 options = ''.join(f'<option value="{code}" lang="{code}">{escape(name)}</option>' for code, name in LANGUAGES)
 header = f'''<header class="site-header">
 <div class="wrap bar">
-<a class="brand" href="/">{img('icon.webp', 512, 512, cls='brand-icon', lazy=False)}{t('name', cls='brand-name')}</a>
+<a class="brand" href="/">{img('icon.webp?v=20261202', 512, 512, cls='brand-icon', lazy=False)}{t('name', cls='brand-name')}</a>
 <nav class="site-nav" aria-label="Lumipom" data-label="name">
 <a href="/#game">{t('nav_game')}</a>
 <a href="/#features">{t('nav_features')}</a>
@@ -82,7 +82,7 @@ header = f'''<header class="site-header">
 footer = f'''<footer class="site-footer">
 <div class="wrap footer-grid">
 <div class="footer-brand">
-<a class="brand" href="/">{img('icon.webp', 512, 512, cls='brand-icon')}{t('name', cls='brand-name')}</a>
+<a class="brand" href="/">{img('icon.webp?v=20261202', 512, 512, cls='brand-icon')}{t('name', cls='brand-name')}</a>
 {t('footer_note', 'p')}
 </div>
 <nav class="footer-links" aria-label="Lumipom" data-label="name">
@@ -120,9 +120,9 @@ def page(route, body, title='title', kind='inner'):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="Lumipom">
-<meta property="og:image" content="{ORIGIN}/assets/icon.png">
-<link rel="icon" href="/assets/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="/assets/icon.png">
+<meta property="og:image" content="{ORIGIN}/assets/icon.png?v=20261202">
+<link rel="icon" href="/assets/favicon.png?v=20261202" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png?v=20261202">
 <link rel="stylesheet" href="/style.css">
 <script src="/locales.js" defer></script>
 <script src="/app.js" defer></script>
@@ -242,7 +242,7 @@ free = f'''<section class="free wrap">
 
 closing = f'''<section class="closing wrap">
 <div class="closing-card">
-{img('icon.webp', 512, 512, cls='app-icon', alt_key='icon_alt')}
+{img('icon.webp?v=20261202', 512, 512, cls='app-icon', alt_key='icon_alt')}
 {t('closing_title', 'h2')}
 {t('closing_body', 'p', 'closing-body')}
 {store_badge('on-blue')}
