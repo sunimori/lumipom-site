@@ -9,13 +9,20 @@ import json
 import re
 import sys
 
-from content import (APP_ADS, APPLE_PRIVACY, COPY, DEFAULT_LANGUAGE, DOMAIN, GOOGLE_PARTNER_SITES,
-                     LANGUAGES, STORE_URL, STUDIO_URL, SUPPORT_EMAIL)
+from content import (APP_ADS, APPLE_PRIVACY, COPY, DEFAULT_LANGUAGE, DOMAIN, GAME_LANGUAGES, GOOGLE_PARTNER_SITES,
+                     LANGUAGES, RTL_LANGUAGES, STORE_URL, STUDIO_URL, SUPPORT_EMAIL)
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
 ORIGIN = f'https://{DOMAIN}'
-EXPECTED_LANGUAGES = ['en', 'ja', 'ko', 'zh-Hans', 'zh-Hant', 'es', 'fr', 'de', 'it', 'pt-BR', 'ru']
+# The language menu shared by every Sunimori site: order, native names, short codes. English first and default.
+SPEC_LANGUAGES = [('en', 'English', 'EN'), ('zh-Hans', '简体中文', '简中'), ('zh-Hant', '繁體中文', '繁中'),
+                  ('ja', '日本語', 'JA'), ('ko', '한국어', 'KO'), ('es', 'Español', 'ES'), ('fr', 'Français', 'FR'),
+                  ('de', 'Deutsch', 'DE'), ('pt-BR', 'Português (Brasil)', 'PT'), ('it', 'Italiano', 'IT'),
+                  ('ru', 'Русский', 'RU'), ('ar', 'العربية', 'AR')]
+EXPECTED_LANGUAGES = [code for code, _, _ in SPEC_LANGUAGES]
+# The game itself has no Arabic: the support page lists its 11 languages.
+EXPECTED_GAME_LANGUAGES = [code for code in EXPECTED_LANGUAGES if code != 'ar']
 PAGES = ['index.html', 'privacy/index.html', 'support/index.html', '404.html']
 SHOTS = ['shot-1.jpg', 'shot-2.jpg', 'shot-3.jpg']
 ALLOWED_SUFFIXES = {'.html', '.css', '.js', '.png', '.jpg', '.webp', '.txt', '.xml'}
@@ -28,9 +35,13 @@ def problem(message):
 
 
 # ------------------------------------------------------------ 1. copy
-codes = [code for code, _ in LANGUAGES]
-if codes != EXPECTED_LANGUAGES:
-    problem(f'LANGUAGES must be {EXPECTED_LANGUAGES}, got {codes}')
+codes = [code for code, _, _ in LANGUAGES]
+if LANGUAGES != SPEC_LANGUAGES:
+    problem(f'LANGUAGES must follow the shared language menu {SPEC_LANGUAGES}, got {LANGUAGES}')
+if RTL_LANGUAGES != {'ar'}:
+    problem('Arabic, and only Arabic, is right to left')
+if [code for code, _, _ in GAME_LANGUAGES] != EXPECTED_GAME_LANGUAGES:
+    problem(f'GAME_LANGUAGES must be the game\'s 11 languages {EXPECTED_GAME_LANGUAGES}')
 if DEFAULT_LANGUAGE != 'en':
     problem('English must be the default language')
 if set(COPY) != set(EXPECTED_LANGUAGES):
@@ -116,6 +127,7 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.path, self.refs, self.ids, self.langs = path, [], set(), []
+        self.panel = {}
         self.h1 = self.store_links = 0
         self.keys = set()
         self.html_lang = None
@@ -131,8 +143,10 @@ class Page(HTMLParser):
             self.ids.add(a['id'])
         if tag == 'h1':
             self.h1 += 1
-        if tag == 'option':
-            self.langs.append(a.get('value'))
+        if a.get('data-lang'):
+            self.langs.append((a['data-lang'], a.get('lang'), a.get('data-short'), a.get('data-dir')))
+        if a.get('id') == 'languages':
+            self.panel = a
         for attr in ('data-t', 'data-label', 'data-alt'):
             if attr in a:
                 self.keys.add(a[attr])
@@ -194,8 +208,10 @@ for rel, p in pages.items():
     used_keys |= p.keys
     if p.h1 != 1:
         problem(f'{rel}: expected exactly one h1, found {p.h1}')
-    if p.langs != codes:
-        problem(f'{rel}: language menu is incomplete')
+    if p.langs != [(code, code, short, 'rtl' if code == 'ar' else None) for code, _, short in SPEC_LANGUAGES]:
+        problem(f'{rel}: language menu must list the 12 languages in order, Arabic right to left')
+    if p.panel.get('dir') != 'ltr':
+        problem(f'{rel}: the language panel must be dir="ltr"')
     if p.html_lang != DEFAULT_LANGUAGE:
         problem(f'{rel}: <html lang> must be {DEFAULT_LANGUAGE}')
     if STORE_URL is None and p.store_links:
@@ -313,6 +329,12 @@ for needle in (SUPPORT_EMAIL, GOOGLE_PARTNER_SITES, APPLE_PRIVACY, 'data-t="upda
         problem(f'privacy page lost {needle}')
 if SUPPORT_EMAIL not in (read('support/index.html') or ''):
     problem('support page lost the contact address')
+game_list = re.search(r'<p class="language-list">(.*?)</p>', read('support/index.html') or '')
+if not game_list or re.findall(r'lang="([^"]+)"', game_list.group(1)) != EXPECTED_GAME_LANGUAGES:
+    problem('support page must list the game\'s 11 languages (a7)')
+# English unless the visitor asks: ?lang= or an earlier choice, never the browser's language.
+if re.search(r'navigator\.languages?', read('app.js') or ''):
+    problem('app.js must not pick the language from the browser')
 
 # Source files: no secrets.
 for file in ROOT.rglob('*'):
@@ -327,6 +349,7 @@ if issues:
     for issue in issues:
         print(' -', issue)
     sys.exit(1)
-print(f'Passed: {len(pages)} pages, {len(codes)} complete languages ({len(EN)} keys each), links, anchors, assets, '
+print(f'Passed: {len(pages)} pages, {len(codes)} complete languages ({len(EN)} keys each, Arabic right to left), '
+      f'language menu, links, anchors, assets, '
       f'external-URL allowlist, placeholder scan, data files. dist is {total / 1048576:.2f} MB. '
       f'Store link: {"on" if STORE_URL else "off (coming soon)"}.')

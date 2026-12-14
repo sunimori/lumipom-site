@@ -1,6 +1,6 @@
 """Public website copy for lumipom.com.
 
-English and Simplified Chinese live here; the other nine languages are in
+English and Simplified Chinese live here; the other ten languages are in
 extra_locales.py. COPY ends up as {language code: {key: text}} and every
 language must carry exactly the same keys (build.py and check.py both verify).
 English is the default and the fallback.
@@ -11,20 +11,26 @@ STUDIO_URL = 'https://sunimori.com/'
 SUPPORT_EMAIL = 'support@sunimori.com'
 DEFAULT_LANGUAGE = 'en'
 
-# Order of the language menu. Same 11-language set as the game.
+# The language menu, shared by every Sunimori site: code, native name and short code,
+# in menu order. English is the default. Arabic is written right to left.
 LANGUAGES = [
-    ('en', 'English'),
-    ('ja', '日本語'),
-    ('ko', '한국어'),
-    ('zh-Hans', '简体中文'),
-    ('zh-Hant', '繁體中文'),
-    ('es', 'Español'),
-    ('fr', 'Français'),
-    ('de', 'Deutsch'),
-    ('it', 'Italiano'),
-    ('pt-BR', 'Português'),
-    ('ru', 'Русский'),
+    ('en', 'English', 'EN'),
+    ('zh-Hans', '简体中文', '简中'),
+    ('zh-Hant', '繁體中文', '繁中'),
+    ('ja', '日本語', 'JA'),
+    ('ko', '한국어', 'KO'),
+    ('es', 'Español', 'ES'),
+    ('fr', 'Français', 'FR'),
+    ('de', 'Deutsch', 'DE'),
+    ('pt-BR', 'Português (Brasil)', 'PT'),
+    ('it', 'Italiano', 'IT'),
+    ('ru', 'Русский', 'RU'),
+    ('ar', 'العربية', 'AR'),
 ]
+RTL_LANGUAGES = {'ar'}
+# The game itself ships in 11 languages: all of the website's except Arabic.
+# The support page lists these (copy key a7).
+GAME_LANGUAGES = [language for language in LANGUAGES if language[0] != 'ar']
 
 # The App Store page, without a storefront so each visitor lands in their own.
 # Released 30 November 2026. With this set, the home page badges are download
@@ -245,8 +251,8 @@ from extra_locales import EXTRA  # noqa: E402
 
 COPY = {'en': EN, 'zh-Hans': ZH_HANS, **EXTRA}
 
-_codes = [code for code, _ in LANGUAGES]
-assert set(COPY) == set(_codes) and len(_codes) == 11, 'COPY and LANGUAGES must list the same 11 languages'
+_codes = [code for code, _, _ in LANGUAGES]
+assert set(COPY) == set(_codes) and len(_codes) == 12, 'COPY and LANGUAGES must list the same 12 languages'
 for _code in _codes:
     _missing = EN.keys() - COPY[_code].keys()
     _extra = COPY[_code].keys() - EN.keys()

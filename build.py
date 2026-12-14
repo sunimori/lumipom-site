@@ -9,15 +9,15 @@ from html import escape
 from pathlib import Path
 import json
 
-from content import (APP_ADS, APPLE_PRIVACY, COPY, DEFAULT_LANGUAGE, DOMAIN, GOOGLE_PARTNER_SITES,
-                     LANGUAGES, STORE_URL, STUDIO_URL, SUPPORT_EMAIL)
+from content import (APP_ADS, APPLE_PRIVACY, COPY, DEFAULT_LANGUAGE, DOMAIN, GAME_LANGUAGES, GOOGLE_PARTNER_SITES,
+                     LANGUAGES, RTL_LANGUAGES, STORE_URL, STUDIO_URL, SUPPORT_EMAIL)
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
 ORIGIN = f'https://{DOMAIN}'
 EN = COPY[DEFAULT_LANGUAGE]
 
-for code, _ in LANGUAGES:
+for code, _, _ in LANGUAGES:
     assert COPY[code].keys() == EN.keys() and all(v.strip() for v in COPY[code].values()), code
 
 
@@ -45,13 +45,29 @@ def img(src, width, height, cls='', alt='', alt_key=None, lazy=True, suffix=''):
 
 
 EXTERNAL = 'target="_blank" rel="noopener noreferrer"'
-ARROW = '<span class="arrow" aria-hidden="true">↗</span>'
-GLOBE = ('<svg class="lang-globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" '
-         'stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/>'
-         '<path d="M3 12h18M12 3c2.9 3.2 2.9 14.8 0 18M12 3c-2.9 3.2-2.9 14.8 0 18"/></svg>')
-CHEVRON = ('<svg class="lang-chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" fill="none" '
-           'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-           '<path d="M2.5 4.5 6 8l3.5-3.5"/></svg>')
+ARROW = '<span class="arrow flip" aria-hidden="true">↗</span>'  # .flip: mirrored when the page is right to left
+
+# The language menu, shared by every Sunimori site: a disclosure button (globe, short code, chevron)
+# and a panel of all languages in two columns, filled column-first. The panel is always left to right.
+GLOBE = ('<svg class="locale-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">'
+         '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.6" ry="9.5"/><path d="M2.5 12h19"/></svg>')
+CHEVRON = ('<svg class="locale-chev" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false">'
+           '<path d="m6 9 6 6 6-6"/></svg>')
+CHECK = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg>'
+
+
+def language_menu(word):
+    """word: "Language" in the page's language. app.js keeps the labels and the current item up to date.
+    Items are reached with the arrow keys (tabindex -1), so Tab leaves the menu in one step."""
+    first, name, short = LANGUAGES[0]
+    items = ''
+    for code, native, abbr in LANGUAGES:
+        rtl = ' data-dir="rtl"' if code in RTL_LANGUAGES else ''
+        items += (f'<button type="button" tabindex="-1" lang="{code}" data-lang="{code}" data-short="{escape(abbr, quote=True)}"{rtl} '
+                  f'aria-current="{str(code == first).lower()}"><span dir="auto">{escape(native)}</span>{CHECK}</button>')
+    return (f'<div class="locale"><button id="language" type="button" aria-expanded="false" aria-controls="languages" '
+            f'aria-label="{escape(word, quote=True)}: {escape(name, quote=True)}">{GLOBE}<span class="locale-short">{escape(short)}</span>{CHEVRON}</button>'
+            f'<div id="languages" class="langs" role="group" dir="ltr" aria-label="{escape(word, quote=True)}" data-label="language">{items}</div></div>')
 
 
 def store_badge(cls=''):
@@ -64,7 +80,6 @@ def store_badge(cls=''):
             f'<span class="store-text">{t("coming", "strong")}{t("coming_sub", "small")}</span></p>')
 
 
-options = ''.join(f'<option value="{code}" lang="{code}">{escape(name)}</option>' for code, name in LANGUAGES)
 header = f'''<header class="site-header">
 <div class="wrap bar">
 <a class="brand" href="/">{img('icon.webp?v=20261202', 512, 512, cls='brand-icon', lazy=False)}{t('name', cls='brand-name')}</a>
@@ -74,8 +89,7 @@ header = f'''<header class="site-header">
 <a href="/#screens">{t('nav_screens')}</a>
 <a href="/support/">{t('support')}</a>
 </nav>
-<label class="lang">{GLOBE}<span class="sr-only" data-t="language">{escape(EN['language'])}</span>
-<select id="language" autocomplete="off">{options}</select>{CHEVRON}</label>
+{language_menu(EN['language'])}
 </div>
 </header>'''
 
@@ -123,7 +137,7 @@ def page(route, body, title='title', kind='inner'):
 <meta property="og:image" content="{ORIGIN}/assets/icon.png?v=20261202">
 <link rel="icon" href="/assets/favicon.png?v=20261202" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon.png?v=20261202">
-<link rel="stylesheet" href="/style.css?v=20261203">
+<link rel="stylesheet" href="/style.css?v=20261214">
 <script src="/locales.js" defer></script>
 <script src="/app.js" defer></script>
 </head>
@@ -255,9 +269,9 @@ closing = f'''<section class="closing wrap">
 page('/', hero + intro + features_section + screens + free + closing, kind='home')
 
 # ---------------------------------------------------------------- support
-back = f'<a class="back" href="/"><span aria-hidden="true">←</span> {t("back")}</a>'
+back = f'<a class="back" href="/"><span class="flip" aria-hidden="true">←</span> {t("back")}</a>'
 language_list = ('<p class="language-list">'
-                 + ''.join(f'<span lang="{code}">{escape(name)}</span>' for code, name in LANGUAGES) + '</p>')
+                 + ''.join(f'<span lang="{code}">{escape(name)}</span>' for code, name, _ in GAME_LANGUAGES) + '</p>')
 faq_extra = {'a7': language_list}
 faq = ''.join(
     f'<details><summary>{t(f"q{i}")}</summary><div class="answer">{t(f"a{i}", "p")}{faq_extra.get(f"a{i}", "")}</div></details>\n'
@@ -335,7 +349,7 @@ not_found = f'''<section class="doc wrap lost">
 page('/404.html', not_found, 'not_found')
 
 # ---------------------------------------------------------------- data files
-locales = {code: COPY[code] for code, _ in LANGUAGES}
+locales = {code: COPY[code] for code, _, _ in LANGUAGES}
 (DIST / 'locales.js').write_text(
     'window.LUMIPOM_COPY=' + json.dumps(locales, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
 (DIST / 'CNAME').write_text(DOMAIN + '\n')

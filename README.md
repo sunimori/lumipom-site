@@ -13,9 +13,9 @@ Status: the game is **on the App Store** since 30 November 2026 (https://apps.ap
 
 ## Languages
 
-English (default and fallback), Japanese, Korean, Simplified Chinese, Traditional Chinese, Spanish, French, German, Italian, Brazilian Portuguese and Russian — the same 11 languages as the game.
+English (default and fallback), Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German, Brazilian Portuguese, Italian, Russian and Arabic: the 12-language menu shared by every Sunimori site (order, native names and short codes in `LANGUAGES` in `content.py`; `check.py` enforces it). The game itself ships in the first 11 (no Arabic); the support page lists those (`GAME_LANGUAGES`). Arabic is right to left: the page gets `dir="rtl"` and a mirrored layout, while the language panel itself stays left to right.
 
-Pages are rendered in English. `dist/app.js` then swaps every element that has a `data-t`, `data-label` or `data-alt` attribute for the visitor's language, using the generated `dist/locales.js`. The language is chosen in this order: `?lang=` in the URL, the visitor's earlier choice (browser local storage, key `lumipom.language`), the browser's languages, English. Without JavaScript the site stays in English.
+Pages are rendered in English. `dist/app.js` then swaps every element that has a `data-t`, `data-label` or `data-alt` attribute for the visitor's language, using the generated `dist/locales.js`. The language is chosen in this order: `?lang=` in the URL, the visitor's own earlier choice in the menu (browser local storage, key `lumipom.language`), English. The browser's language is never used. Picking a language updates `?lang=` in the address bar, and links to the site's other pages carry it. Without JavaScript the site stays in English.
 
 ## Edit and preview
 
@@ -30,11 +30,11 @@ python3 -m http.server 18923 --bind 127.0.0.1 --directory dist
 Then open http://127.0.0.1:18923/ (add `?lang=ja` and so on to force a language).
 
 - `content.py`: site constants (`DOMAIN`, `STORE_URL`, `APP_ADS`, policy URLs), the language list, and the English and Simplified Chinese copy.
-- `extra_locales.py`: the other nine languages. Every language must have exactly the same keys.
+- `extra_locales.py`: the other ten languages. Every language must have exactly the same keys.
 - `build.py`: shared layout and the four pages; also writes `locales.js`, `CNAME`, `robots.txt`, `sitemap.xml`, `app-ads.txt` and `.nojekyll`.
 - `dist/style.css`, `dist/app.js`: styling and language switching (hand-written, tracked).
 - `dist/assets/`: app icon, screenshots and pet art (tracked).
-- `check.py`: all 11 languages complete and translated, no placeholder text, facts kept in every language (dates, numbers, names), internal links and anchors, assets present and used, no outside URLs except the studio site, Apple, the Google policy page and the support mailto, no inline scripts or styles, data files in sync, size budget (3 MB), credential patterns.
+- `check.py`: the shared language menu (12 languages, order, Arabic right to left, no browser-language detection), all 12 languages complete and translated, no placeholder text, facts kept in every language (dates, numbers, names), internal links and anchors, assets present and used, no outside URLs except the studio site, Apple, the Google policy page and the support mailto, no inline scripts or styles, data files in sync, size budget (3 MB), credential patterns.
 
 `dist/` is both the tracked static asset source and the generated page output. Do not delete it as a disposable build directory. Never copy the iOS project, private documentation, development configuration, simulator saves or raw diagnostic files into this repository.
 
@@ -68,7 +68,7 @@ Preserve any email, verification and domain-connect records. Domain binding and 
 
 ## Privacy policy
 
-The policy describes the game as planned for release: no account, progress on the device, an optional iCloud key-value save record, purchases through Apple, device-to-device local co-op, optional rewarded ads from Google AdMob, no analytics or crash reporting of the studio's own, a general audience, and a static website without cookies. Revise it in all 11 languages whenever the app's data practices change.
+The policy describes the game as planned for release: no account, progress on the device, an optional iCloud key-value save record, purchases through Apple, device-to-device local co-op, optional rewarded ads from Google AdMob, no analytics or crash reporting of the studio's own, a general audience, and a static website without cookies. Revise it in all 12 website languages whenever the app's data practices change.
 
 ## Assets and rights
 
