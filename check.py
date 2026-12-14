@@ -25,7 +25,7 @@ EXPECTED_LANGUAGES = [code for code, _, _ in SPEC_LANGUAGES]
 EXPECTED_GAME_LANGUAGES = [code for code in EXPECTED_LANGUAGES if code != 'ar']
 PAGES = ['index.html', 'privacy/index.html', 'support/index.html', '404.html']
 SHOTS = ['shot-1.jpg', 'shot-2.jpg', 'shot-3.jpg']
-ALLOWED_SUFFIXES = {'.html', '.css', '.js', '.png', '.jpg', '.webp', '.txt', '.xml'}
+ALLOWED_SUFFIXES = {'.html', '.css', '.js', '.png', '.jpg', '.webp', '.woff2', '.txt', '.xml'}
 MAX_DIST_BYTES = 3 * 1024 * 1024
 issues = []
 
@@ -262,12 +262,17 @@ for file in sorted(DIST.rglob('*')):
     text = file.read_text(encoding='utf-8')
     for match in URL.finditer(text):
         found = match.group(0).rstrip('.,;')
+        if rel.startswith('showcase/fonts/') and rel.endswith('-LICENSE.txt') and found in {
+                'https://github.com/googlefonts/manrope', 'https://github.com/floriankarsten/space-grotesk', 'http://scripts.sil.org/OFL'}:
+            continue
+        if rel == 'showcase/home.js' and found == 'http://www.w3.org/2000/svg':
+            continue
         if found in ALLOWED_EXTERNAL or found in NAMESPACES or found == ORIGIN or found.startswith(ORIGIN + '/'):
             continue
         problem(f'{rel}: external URL not allowed: {found}')
     if file.suffix == '.css':
-        if re.search(r'@import|@font-face', text):
-            problem(f'{rel}: @import and @font-face are not used on this site')
+        if '@import' in text or ('@font-face' in text and rel != 'showcase/home.css'):
+            problem(f'{rel}: unexpected import or font outside the showcase')
         for ref in re.findall(r'url\(\s*["\']?([^"\')]+)', text):
             if ref.startswith('data:') or not (DIST / ref.lstrip('/')).exists():
                 problem(f'{rel}: bad url() reference {ref}')
