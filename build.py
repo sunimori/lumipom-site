@@ -371,4 +371,10 @@ markup = landing.read_text(encoding='utf-8')
 import re
 markup, count = re.subn(r'<script [^>]*src="/(?:locales|app)\.js[^"]*"[^>]*></script>', '', markup)
 assert count == 2, 'Review homepage script tags before replacing them'
-landing.write_text(markup.replace('</head>', '<link rel="preload" as="image" href="/showcase/cover.webp"><link rel="stylesheet" data-showcase media="not all" href="/showcase/home.css"><script src="/showcase/home.js" defer></script></head>'), encoding='utf-8')
+import hashlib
+# Browsers keep files for a while, so the showcase script and stylesheet are linked with a hash of their content
+# (line endings ignored, so every platform builds the same page): a new showcase never meets an old file.
+def showcase(name):
+    data = (DIST / 'showcase' / name).read_bytes().replace(b'\r\n', b'\n')
+    return f'/showcase/{name}?v={hashlib.sha256(data).hexdigest()[:10]}'
+landing.write_text(markup.replace('</head>', f'<link rel="preload" as="image" href="/showcase/cover.webp"><link rel="stylesheet" data-showcase media="not all" href="{showcase("home.css")}"><script src="{showcase("home.js")}" defer></script></head>'), encoding='utf-8')
