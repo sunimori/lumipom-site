@@ -271,7 +271,7 @@ for file in sorted(DIST.rglob('*')):
             continue
         problem(f'{rel}: external URL not allowed: {found}')
     if file.suffix == '.css':
-        if '@import' in text or ('@font-face' in text and rel != 'showcase/home.css'):
+        if '@import' in text or ('@font-face' in text and rel not in ('showcase/home.css', 'showcase/help.css')):
             problem(f'{rel}: unexpected import or font outside the showcase')
         for ref in re.findall(r'url\(\s*["\']?([^"\')]+)', text):
             if ref.startswith('data:') or not (DIST / ref.lstrip('/')).exists():

@@ -378,3 +378,7 @@ def showcase(name):
     data = (DIST / 'showcase' / name).read_bytes().replace(b'\r\n', b'\n')
     return f'/showcase/{name}?v={hashlib.sha256(data).hexdigest()[:10]}'
 landing.write_text(markup.replace('</head>', f'<link rel="preload" as="image" href="/showcase/cover.webp"><link rel="stylesheet" data-showcase media="not all" href="{showcase("home.css")}"><script src="{showcase("home.js")}" defer></script></head>'), encoding='utf-8')
+
+# Use the same copy, translations and metadata for the support and policy layout.
+from help_center import build_documents
+build_documents(DIST, "lumipom", "Lumipom")
